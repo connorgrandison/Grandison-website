@@ -10,18 +10,27 @@ dialog?.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBou
 
 // Only recognised service links tailor the contact page; all other visits keep its useful default.
 const contactIntro=document.querySelector('[data-contact-intro]');
-const bathroomEnquiries=new Map([
+const installationEnquiries=new Map([
+  ['Boiler installation','Request a boiler installation quote.'],
+  ['Boilers','Discuss your boiler project.'],
   ['Bathrooms','Let’s talk about your bathroom.'],
   ['Full bathroom renovations','Plan your bathroom renovation.'],
   ['Shower rooms','Let’s talk about your shower room.']
 ]);
-const enquiryHeading=bathroomEnquiries.get(new URLSearchParams(location.search).get('service'));
+const enquiryHeading=installationEnquiries.get(new URLSearchParams(location.search).get('service'));
 if(contactIntro&&enquiryHeading){
   contactIntro.querySelector('h1').textContent=enquiryHeading;
-  contactIntro.querySelector('.page-intro > p:last-child').textContent='Call or text Connor about your project in Fife, or get in touch on Facebook. Start with your postcode and what you would like to change.';
+  contactIntro.querySelector('.page-intro > p:last-child').textContent='Call or text Grandison about your project in Fife, or get in touch on Facebook. Start with your postcode and what you would like to change.';
   const guide=document.querySelector('.enquiry-guide');
-  guide.querySelector('h2').textContent='Your bathroom project at a glance.';
-  const details=[
+  const boilerEnquiry=['Boilers','Boiler installation'].includes(new URLSearchParams(location.search).get('service'));
+  guide.querySelector('h2').textContent=boilerEnquiry?'Your boiler installation at a glance.':'Your bathroom project at a glance.';
+  const details=boilerEnquiry?[
+    'Your postcode and preferred timing.',
+    'The make and model of your existing boiler.',
+    'Photographs of the boiler and the surrounding space.',
+    'The number of bathrooms and your hot-water needs.',
+    'Any faults, planned relocation or wider heating changes.'
+  ]:[
     'Your postcode and whether this is a full renovation, a shower room or replacement fittings.',
     'What you want to change, including any changes to the layout.',
     'Photographs of the room and approximate dimensions, if available.',

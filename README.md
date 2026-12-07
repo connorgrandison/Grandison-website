@@ -29,3 +29,10 @@ Edit `src/contact.json` to update the phone, email, Facebook or Instagram in one
 The site is public at the owner’s request. The contact page provides direct phone, text and Facebook links, with Instagram for viewing work. There is no disconnected enquiry form. The confirmed phone is 07545 075788. Email is optional and hidden until supplied in the contact configuration. Structured data describes business identity; it does not promise a Google rich result or AI citation.
 
 Run `npm run build`, `npm run check` and `npm run dev`. Deploy `dist` as static assets on Cloudflare Workers. `wrangler.jsonc` contains the deployment settings. The old `.openai/hosting.json` identifies the earlier Sites preview only. Original photographs are resized/compressed only. No generated project imagery is used. See `LAUNCH.md` for contact delivery, public launch and content sources. `qa-results.json` records the original site checks; `contact-qa.json` records the latest contact update checks. The earlier local mobile homepage Lighthouse audit scored Performance 97, Accessibility 100, Best Practices 100 and SEO 100. These are lab results, not a live-site or real-user guarantee.
+
+
+## Installation-focused refresh — 7 December 2026
+
+The homepage now gives boiler and bathroom installations equal prominence, using the existing brand and photographs. `src/home.mjs` owns its layout; `dist/refresh.css` is a tracked source stylesheet retained by the build. Boiler installation content, bathroom FAQs, business-led contact copy, service-specific quote checklists and schema breadcrumb hierarchy were updated. All existing routes and the 33-URL sitemap remain. Supporting services and verified review quotations are retained. No registration numbers, prices, warranty lengths, project locations or additional tracking were invented.
+
+Run `npm run build` and `npm run check`. Publish the complete `dist` folder to the existing Cloudflare Worker and update GitHub separately. A Cloudflare dashboard static upload is supported when local Wrangler credentials are unavailable. Deploy only the public output; never upload the repository root, private reports or local dependencies.
